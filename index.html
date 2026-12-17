@@ -4,229 +4,224 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>오늘 뭐 먹지?</title>
-<meta name="claude:search" content="냉장고에 있는 재료를 입력하면 지금 바로 만들 수 있는 요리와 재료 한두 개만 더 있으면 되는 요리를 일치율 순으로 추천하는 레시피 웹 앱입니다. 레시피 상세 보기와 단계별 체크, 즐겨찾기, 나만의 레시피 추가·수정·삭제, 부족한 재료 장보기 목록, 랜덤 메뉴 뽑기를 할 수 있습니다. 빨간 고추장색 상단 띠와 굵은 한글 제목의 요리 앱 화면입니다.">
+<meta name="claude:search" content="냉장고에 있는 재료를 적으면 지금 바로 만들 수 있는 요리와 재료 한두 개만 더 있으면 되는 요리를 골라 주는 레시피 웹 앱입니다. 레시피 카드 보기와 단계 체크, 즐겨찾기, 나만의 레시피 추가·수정·삭제, 장보기 목록, 랜덤 메뉴 뽑기를 할 수 있습니다. 왼쪽에 영수증처럼 생긴 냉장고 재료 목록, 오른쪽에 식당 메뉴판처럼 점선으로 이어진 요리 목록과 빨간 도장, 형광펜 표시가 있는 화면입니다.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Black+Han+Sans&family=Noto+Sans+KR:wght@400;500;700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Do+Hyeon&family=Gowun+Dodum&family=Nanum+Gothic+Coding:wght@400;700&family=Nanum+Pen+Script&display=swap" rel="stylesheet">
 <style>
 :root{color-scheme:light dark;
---bg:light-dark(#ffffff,#15100e);--ink:light-dark(#1e1815,#f6eee9);--mute:light-dark(#6d625c,#b3a59d);
---red:light-dark(#c42e1d,#9e2416);--red2:light-dark(#a92312,#7d1b10);--yolk:#ffc53d;--leaf:light-dark(#2f7d3a,#6cc27a);
---card:light-dark(#faf3ef,#221916);--line:light-dark(#ecdcd3,#3a2b26);--miss:light-dark(#c42e1d,#ff7a68);--chip:light-dark(#ffffff,#2c201c)}
+--bg:light-dark(#f3f2ee,#1a1917);--paper:light-dark(#ffffff,#24221f);--ink:light-dark(#191714,#ece8df);--mute:light-dark(#6f6a62,#a29c91);
+--rule:light-dark(#191714,#ece8df);--faint:light-dark(#d9d5cc,#3a3732);--red:light-dark(#d2291c,#ff6a5a);--hl:light-dark(#fff066,#6b5f00);--hlink:light-dark(#191714,#fff6b0);
+--line:light-dark(#dbe6f2,#2e3640);--margin:light-dark(#f0a7a0,#7a3a34)}
 :root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
 *{box-sizing:border-box;min-width:0}
 [hidden]{display:none!important}
-html{scroll-padding-top:72px}
-body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 "Noto Sans KR",system-ui,sans-serif;overflow-x:clip;word-break:keep-all;overflow-wrap:anywhere}
-h1,h2,h3,.disp{font-family:"Black Han Sans","Noto Sans KR",sans-serif;font-weight:400;line-height:1.05;margin:0}
+html{scroll-padding-top:60px}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 "Gowun Dodum","Noto Sans KR",system-ui,sans-serif;overflow-x:clip;word-break:keep-all;overflow-wrap:anywhere}
+h1,h2,h3{font-family:"Do Hyeon",sans-serif;font-weight:400;line-height:1.05;margin:0}
 button,input,select,textarea{font:inherit;color:inherit}
 button{cursor:pointer}
-:focus-visible{outline:3px solid var(--yolk);outline-offset:2px}
+:focus-visible{outline:2px solid var(--red);outline-offset:2px}
+.mono{font-family:"Nanum Gothic Coding",ui-monospace,monospace}
+.pen{font-family:"Nanum Pen Script",cursive;color:var(--red);font-size:24px;line-height:1}
 .wrap{max-width:1240px;margin:0 auto;padding-left:max(4vw,16px);padding-right:max(4vw,16px)}
 
-/* hero */
-header{background:var(--red);color:#fff;padding-block:clamp(22px,3.5vw,44px) clamp(26px,4vw,52px);position:relative;overflow:hidden}
-.top{display:flex;align-items:center;gap:12px;justify-content:space-between;flex-wrap:wrap;margin-bottom:clamp(16px,2.5vw,28px)}
-.brand{display:flex;align-items:center;gap:10px}
-.brand svg{width:40px;height:40px;flex:none}
-.brand b{font-family:"Black Han Sans",sans-serif;font-weight:400;font-size:22px}
-.sync{font-size:13px;opacity:.85}
-.hero{display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,1fr);gap:clamp(20px,4vw,56px);align-items:center}
-.hero h1{font-size:clamp(36px,5.6vw,58px)}
-.hero p.lead{font-size:17px;margin:14px 0 22px;max-width:30em;opacity:.95}
-.big{display:inline-flex;align-items:center;gap:10px;background:var(--yolk);color:#2a1a00;border:0;border-radius:999px;padding:12px 22px;font-weight:700;min-height:48px}
-.big:hover{filter:brightness(1.05)}
-.ghost{background:transparent;color:#fff;border:2px solid rgba(255,255,255,.6);border-radius:999px;padding:10px 18px;font-weight:700;min-height:48px}
-.cta{display:flex;gap:10px;flex-wrap:wrap}
+/* 마스트헤드 */
+.mast{padding-top:clamp(18px,3vw,34px)}
+.mast .top{display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap;font-size:14px;color:var(--mute);border-bottom:1px solid var(--rule);padding-bottom:8px}
+.mast .name{display:flex;align-items:flex-end;justify-content:space-between;gap:16px;flex-wrap:wrap;padding:14px 0 12px;border-bottom:4px double var(--rule)}
+.mast h1{font-size:clamp(44px,8vw,92px);letter-spacing:-.01em}
+.mast h1 span{color:var(--red)}
+.acts{display:flex;gap:18px;flex-wrap:wrap;padding-bottom:8px}
+.acts button{border:0;background:none;padding:8px 0;font-size:17px;border-bottom:2px solid var(--ink);min-height:44px}
+.acts button.hot{color:var(--red);border-color:var(--red)}
+.acts button:hover{background:var(--hl)}
 
-.fridge{background:var(--bg);color:var(--ink);border-radius:22px;padding:clamp(16px,2.4vw,26px);box-shadow:0 18px 0 -6px var(--red2),0 24px 50px rgba(0,0,0,.25)}
-.fridge h2{font-size:24px;display:flex;justify-content:space-between;align-items:baseline;gap:8px}
-.fridge h2 small{font:500 14px "Noto Sans KR",sans-serif;color:var(--mute)}
-.inrow{display:flex;gap:8px;margin-top:12px}
-.inrow input{flex:1;height:48px;border:2px solid var(--line);border-radius:12px;padding:0 14px;background:var(--chip);font-size:16px}
-.inrow input:focus{border-color:var(--red)}
-.inrow button{height:48px;padding:0 18px;border:0;border-radius:12px;background:var(--red);color:#fff;font-weight:700}
-.chips{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px;min-height:40px}
-.chip{display:inline-flex;align-items:center;gap:6px;background:var(--card);border:1px solid var(--line);border-radius:999px;padding:6px 6px 6px 14px;font-weight:500}
-.chip button{border:0;background:transparent;width:28px;height:28px;border-radius:50%;color:var(--mute);font-size:18px;line-height:1}
-.chip button:hover{background:var(--line);color:var(--ink)}
-.empty-chip{color:var(--mute);font-size:14px;align-self:center}
-.sugg{margin-top:12px;font-size:14px;color:var(--mute)}
-.sugg button{border:1px dashed var(--line);background:transparent;border-radius:999px;padding:4px 11px;margin:4px 4px 0 0;min-height:34px;font-size:14px;color:var(--ink)}
-.sugg button:hover{border-color:var(--red);color:var(--red)}
-.opts{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;margin-top:14px;padding-top:12px;border-top:1px solid var(--line);font-size:14px}
-.opts label{display:flex;align-items:center;gap:8px;min-height:36px;flex-wrap:wrap}
-.opts input{width:20px;height:20px;accent-color:var(--red)}
-.link{border:0;background:none;color:var(--mute);text-decoration:underline;padding:6px;font-size:14px}
+.page{display:grid;grid-template-columns:330px minmax(0,1fr);gap:clamp(24px,4vw,52px);align-items:start;padding-top:28px;padding-bottom:64px}
 
-/* tabs */
-nav.tabs{position:sticky;top:0;z-index:5;background:var(--bg);border-bottom:1px solid var(--line)}
-nav.tabs .wrap{display:flex;gap:4px;overflow-x:auto}
-nav.tabs button{flex:none;border:0;background:none;padding:14px 14px 12px;font-weight:700;color:var(--mute);border-bottom:3px solid transparent;min-height:50px}
-nav.tabs button[aria-selected=true]{color:var(--ink);border-bottom-color:var(--red)}
-nav.tabs .n{display:inline-block;min-width:22px;padding:0 6px;margin-left:4px;border-radius:999px;background:var(--card);font-size:13px;color:var(--mute)}
+/* 영수증 */
+.slip{position:sticky;top:16px;background:var(--paper);padding:22px 20px 30px;font-family:"Nanum Gothic Coding",monospace;font-size:15px;box-shadow:0 1px 0 var(--faint),3px 4px 0 rgba(0,0,0,.06);
+  -webkit-mask:linear-gradient(#000 0 0) top/100% calc(100% - 10px) no-repeat,conic-gradient(from -45deg at bottom,#0000,#000 1deg 89deg,#0000 90deg) bottom/16px 10px repeat-x;
+  mask:linear-gradient(#000 0 0) top/100% calc(100% - 10px) no-repeat,conic-gradient(from -45deg at bottom,#0000,#000 1deg 89deg,#0000 90deg) bottom/16px 10px repeat-x;transform:rotate(-.6deg)}
+.slip .hd{text-align:center;border-bottom:1px dashed var(--ink);padding-bottom:10px;margin-bottom:6px}
+.slip .hd b{display:block;font-size:17px}
+.slip .hd small{color:var(--mute);font-size:13px}
+.slip ul{list-style:none;margin:0;padding:0}
+.slip li{display:flex;align-items:center;gap:6px;border-bottom:1px dotted var(--faint);min-height:40px}
+.slip li span{flex:1}
+.slip li button{border:0;background:none;width:36px;height:36px;color:var(--mute);font-size:18px}
+.slip li button:hover{color:var(--red)}
+.slip .none{color:var(--mute);padding:10px 0;font-size:14px}
+.slip form{display:flex;gap:6px;margin-top:10px}
+.slip input[type=text]{flex:1;border:0;border-bottom:1.5px solid var(--ink);background:transparent;height:44px;padding:0 2px;font-size:16px;font-family:inherit;border-radius:0}
+.slip input[type=text]:focus{outline:0;border-color:var(--red)}
+.slip form button{border:1.5px solid var(--ink);background:var(--ink);color:var(--paper);padding:0 12px;height:44px;font-family:inherit}
+.slip .tot{display:flex;justify-content:space-between;border-top:1px dashed var(--ink);margin-top:14px;padding-top:8px;font-weight:700}
+.sugg{margin-top:14px;font-size:13px;color:var(--mute);line-height:2}
+.sugg button{border:0;background:none;padding:2px 4px;font-family:inherit;font-size:14px;color:var(--ink);text-decoration:underline dotted;min-height:32px}
+.sugg button:hover{background:var(--hl)}
+.slip label{display:flex;gap:8px;align-items:flex-start;margin-top:12px;font-size:13px;color:var(--mute);cursor:pointer}
+.slip label input{width:18px;height:18px;margin:2px 0 0;accent-color:var(--ink);flex:none}
+.slip .clr{border:0;background:none;color:var(--mute);font-family:inherit;font-size:13px;text-decoration:underline;padding:8px 0;margin-top:4px}
+.slip .note{margin-top:10px}
 
-main{padding-block:26px 60px}
-.bar{display:flex;gap:10px;flex-wrap:wrap;align-items:center;margin-bottom:18px}
-.bar input[type=search],.bar select{height:46px;border:1px solid var(--line);border-radius:12px;padding:0 12px;background:var(--chip);font-size:16px}
-.bar input[type=search]{flex:1 1 220px}
-.seg{display:flex;flex-wrap:wrap;gap:6px}
-.seg button{border:1px solid var(--line);background:var(--chip);border-radius:999px;padding:6px 14px;min-height:40px;font-size:14px;font-weight:500}
-.seg button[aria-pressed=true]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
-.sec{margin:6px 0 26px}
-.sec h2{font-size:28px;display:flex;align-items:baseline;gap:10px;flex-wrap:wrap;margin-bottom:14px}
-.sec h2 small{font:500 15px "Noto Sans KR",sans-serif;color:var(--mute)}
-.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,270px),1fr));gap:16px}
+/* 탭, 필터 */
+nav.tabs{display:flex;gap:22px;overflow-x:auto;border-bottom:1px solid var(--rule);margin-bottom:16px}
+nav.tabs button{flex:none;border:0;background:none;padding:6px 0 10px;font-family:"Do Hyeon",sans-serif;font-size:22px;color:var(--mute);border-bottom:3px solid transparent;margin-bottom:-1px;min-height:44px}
+nav.tabs button[aria-selected=true]{color:var(--ink);border-bottom-color:var(--ink)}
+nav.tabs .n{font-family:"Nanum Gothic Coding",monospace;font-size:14px;margin-left:3px}
+.bar{display:flex;gap:14px;flex-wrap:wrap;align-items:center;margin-bottom:22px;font-size:15px}
+.bar input[type=search]{flex:1 1 200px;border:0;border-bottom:1.5px solid var(--ink);background:transparent;height:44px;font-size:16px;border-radius:0;padding:0 2px}
+.bar input[type=search]:focus{outline:0;border-color:var(--red)}
+.bar select{border:1.5px solid var(--ink);background:var(--paper);height:42px;padding:0 8px;font-size:15px;border-radius:0}
+.cats{display:flex;flex-wrap:wrap;align-items:center}
+.cats button{border:0;background:none;padding:6px 8px;min-height:40px;color:var(--mute)}
+.cats button+button::before{content:"·";margin-right:10px;margin-left:-6px;color:var(--faint)}
+.cats button[aria-pressed=true]{color:var(--ink);text-decoration:underline 2px;text-underline-offset:5px}
 
-.card{display:flex;flex-direction:column;background:var(--card);border:1px solid var(--line);border-radius:18px;overflow:hidden;text-align:left;padding:0;position:relative}
-.card:hover{border-color:var(--red)}
-.card .open{all:unset;cursor:pointer;display:flex;flex-direction:column;flex:1}
-.card .open:focus-visible{outline:3px solid var(--yolk);outline-offset:-3px}
-.plate{height:112px;display:flex;align-items:center;gap:14px;padding:0 80px 0 18px;color:#fff;position:relative}
-.plate .dish{width:76px;height:76px;flex:none;border-radius:50%;background:rgba(255,255,255,.95);display:grid;place-items:center;box-shadow:inset 0 -6px 0 rgba(0,0,0,.08),0 6px 0 rgba(0,0,0,.15)}
-.plate .dish span{font-family:"Black Han Sans",sans-serif;font-size:32px;line-height:1}
-.plate .meta{font-size:13px;opacity:.95;line-height:1.4}
-.plate .meta b{display:block;font-size:15px}
-.ring{position:absolute;right:14px;top:14px;width:54px;height:54px;border-radius:50%;display:grid;place-items:center;background:conic-gradient(var(--yolk) calc(var(--p)*1%),rgba(255,255,255,.28) 0)}
-.ring i{font-style:normal;width:42px;height:42px;border-radius:50%;display:grid;place-items:center;background:rgba(0,0,0,.28);font-weight:700;font-size:13px}
-.body{padding:14px 18px 16px;display:flex;flex-direction:column;gap:8px;flex:1}
-.body h3{font-size:22px}
-.tags{display:flex;flex-wrap:wrap;gap:5px}
-.tags span{font-size:13px;padding:2px 9px;border-radius:999px;background:var(--chip);border:1px solid var(--line)}
-.tags span.no{color:var(--miss);border-color:currentColor;font-weight:700}
-.tags span.ok{color:var(--leaf);border-color:currentColor}
-.status{font-size:14px;font-weight:700}
-.status.ready{color:var(--leaf)}.status.near{color:var(--miss)}
-.fav{position:absolute;right:12px;bottom:12px;width:44px;height:44px;border-radius:50%;border:1px solid var(--line);background:var(--chip);display:grid;place-items:center}
-.fav svg{width:22px;height:22px;fill:none;stroke:var(--mute);stroke-width:2}
+/* 메뉴판 */
+.sec{margin-bottom:38px}
+.sec .h{display:flex;align-items:baseline;gap:12px;flex-wrap:wrap;border-bottom:1.5px solid var(--rule);padding-bottom:6px;margin-bottom:4px}
+.sec h2{font-size:clamp(28px,3.4vw,36px)}
+.sec .h small{color:var(--mute);font-size:14px}
+.menu{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,380px),1fr));column-gap:40px}
+.item{position:relative;border-bottom:1px solid var(--faint)}
+.item .open{all:unset;cursor:pointer;display:block;padding:14px 50px 14px 0}
+.item .open:focus-visible{outline:2px solid var(--red);outline-offset:2px}
+.item .open:hover h3{text-decoration:underline 2px;text-underline-offset:4px}
+.ln{display:flex;align-items:baseline;gap:8px}
+.ln h3{font-size:24px;flex:none;max-width:70%}
+.ln i{flex:1;border-bottom:2px dotted var(--faint);transform:translateY(-5px)}
+.ln b{font-family:"Nanum Gothic Coding",monospace;font-weight:700;font-size:15px;flex:none}
+.sub{font-size:14px;color:var(--mute);margin-top:3px}
+.ing{margin-top:6px;font-size:15px;line-height:1.8}
+.ing s{text-decoration:none;color:var(--mute)}
+.ing mark{background:linear-gradient(transparent 45%,var(--hl) 45% 90%,transparent 90%);color:var(--hlink);padding:0 2px}
+.stamp{position:absolute;right:56px;top:12px;font-family:"Do Hyeon",sans-serif;color:var(--red);border:2px solid var(--red);padding:2px 8px 0;font-size:15px;transform:rotate(-7deg);opacity:.9;pointer-events:none;border-radius:3px}
+.need{color:var(--red);font-size:15px;margin-top:4px}
+.mine{font-family:"Nanum Pen Script",cursive;color:var(--red);font-size:20px;margin-left:6px}
+.fav{position:absolute;right:0;top:10px;width:44px;height:44px;border:0;background:none;display:grid;place-items:center}
+.fav svg{width:22px;height:22px;fill:none;stroke:var(--mute);stroke-width:1.6}
 .fav[aria-pressed=true] svg{fill:var(--red);stroke:var(--red)}
-.mine{font-size:12px;font-weight:700;color:var(--red);}
-
-.blank{border:2px dashed var(--line);border-radius:18px;padding:34px 20px;text-align:center;color:var(--mute)}
-.blank h3{color:var(--ink);font-size:22px;margin-bottom:6px}
-
-/* shopping */
-.shop{max-width:640px}
-.shop li{display:flex;align-items:center;gap:12px;padding:10px 4px;border-bottom:1px solid var(--line)}
-.shop ul{list-style:none;padding:0;margin:0 0 16px}
-.shop input[type=checkbox]{width:22px;height:22px;accent-color:var(--red)}
-.shop li.done span{text-decoration:line-through;color:var(--mute)}
-.shop li span{flex:1}
-.shop li small{color:var(--mute)}
-.shop .x{border:0;background:none;color:var(--mute);width:40px;height:40px;border-radius:50%;font-size:20px}
-.btn{border:1px solid var(--line);background:var(--chip);border-radius:12px;padding:10px 16px;font-weight:700;min-height:44px}
-.btn.pri{background:var(--red);color:#fff;border-color:var(--red)}
-.btn.warn{color:var(--miss)}
-
-/* modal */
-dialog{border:0;padding:0;border-radius:22px;background:var(--bg);color:var(--ink);width:min(720px,calc(100% - 24px));max-height:calc(100% - 24px);box-shadow:0 30px 80px rgba(0,0,0,.4)}
-dialog::backdrop{background:rgba(20,10,6,.55)}
-.mhead{padding:22px 22px 18px;color:#fff;position:relative}
-.mhead h2{font-size:clamp(30px,5vw,42px);padding-right:48px}
-.mhead p{margin:8px 0 0;opacity:.95;font-size:15px}
-.close{position:absolute;right:14px;top:14px;width:44px;height:44px;border-radius:50%;border:0;background:rgba(0,0,0,.25);color:#fff;font-size:22px}
-.mbody{padding:20px 22px 24px;display:grid;gap:22px}
-.mbody h3{font-size:20px;margin-bottom:10px}
-.ings{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,150px),1fr));gap:6px;list-style:none;padding:0;margin:0}
-.ings li{display:flex;align-items:center;gap:8px;padding:8px 12px;border-radius:12px;background:var(--card);font-weight:500}
-.ings li i{font-style:normal;width:20px;height:20px;border-radius:50%;display:grid;place-items:center;font-size:12px;color:#fff;background:var(--leaf);flex:none}
-.ings li.no i{background:var(--miss)}
-.ings li.no{color:var(--miss)}
-.ings li small{margin-left:auto;color:var(--mute);font-weight:400;font-size:13px}
-ol.steps{list-style:none;padding:0;margin:0;display:grid;gap:8px;counter-reset:s}
-ol.steps li{counter-increment:s}
-ol.steps label{display:flex;gap:12px;align-items:flex-start;padding:12px 14px;border-radius:14px;background:var(--card);cursor:pointer}
-ol.steps label::before{content:counter(s);flex:none;width:28px;height:28px;border-radius:50%;background:var(--ink);color:var(--bg);display:grid;place-items:center;font-weight:700;font-size:14px}
-ol.steps input{position:absolute;opacity:0;pointer-events:none}
-ol.steps input:checked+label{opacity:.5;text-decoration:line-through}
-ol.steps input:checked+label::before{content:"✓";background:var(--leaf)}
-ol.steps input:focus-visible+label{outline:3px solid var(--yolk)}
+.blank{padding:28px 0;color:var(--mute);max-width:34em}
+.blank h3{color:var(--ink);font-size:26px;margin-bottom:6px}
+.btn{border:1.5px solid var(--ink);background:var(--paper);padding:9px 16px;min-height:44px;border-radius:0}
+.btn.pri{background:var(--ink);color:var(--paper)}
+.btn.warn{color:var(--red);border-color:var(--red)}
+.btn:hover{background:var(--hl);color:var(--hlink)}
 .mact{display:flex;flex-wrap:wrap;gap:8px}
-.prog{height:8px;border-radius:99px;background:var(--card);overflow:hidden;margin-bottom:10px}
-.prog div{height:100%;background:var(--leaf);transition:width .2s}
 
-form.edit{padding:22px;display:grid;gap:14px}
-form.edit h2{font-size:30px}
-form.edit label{display:grid;gap:6px;font-weight:700;font-size:15px}
-form.edit input,form.edit select,form.edit textarea{border:1px solid var(--line);border-radius:12px;padding:10px 12px;background:var(--chip);font-size:16px;font-weight:400;min-height:46px}
-form.edit textarea{min-height:140px;resize:vertical}
-form.edit .row{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}
-form.edit .hint{font-weight:400;color:var(--mute);font-size:13px}
-form.edit .err{color:var(--miss);font-size:14px;min-height:1em}
+/* 장보기 */
+.shop{max-width:600px}
+.shop ul{list-style:none;padding:0;margin:0 0 18px}
+.shop li{display:flex;align-items:center;gap:12px;border-bottom:1px solid var(--faint);min-height:50px}
+.shop li span{flex:1;font-size:18px}
+.shop li small{color:var(--mute);font-size:14px}
+.shop li.done span label{text-decoration:line-through 2px var(--red);color:var(--mute)}
+.shop input[type=checkbox]{width:22px;height:22px;accent-color:var(--ink)}
+.shop .x{border:0;background:none;color:var(--mute);width:44px;height:44px;font-size:20px}
+.shop form{display:flex;gap:8px;margin:8px 0 14px}
+.shop form input{flex:1;border:0;border-bottom:1.5px solid var(--ink);background:transparent;height:44px;font-size:16px;border-radius:0}
+.shop form button{border:1.5px solid var(--ink);background:var(--ink);color:var(--paper);padding:0 16px}
 
-.toast{position:fixed;left:50%;bottom:22px;transform:translateX(-50%) translateY(140%);background:var(--ink);color:var(--bg);padding:12px 18px;border-radius:14px;font-weight:500;z-index:50;transition:transform .25s,visibility .25s;visibility:hidden;display:flex;gap:14px;align-items:center;max-width:calc(100% - 32px)}
-.toast.on{transform:translateX(-50%) translateY(0);visibility:visible}
-.toast button{border:0;background:none;color:var(--yolk);font-weight:700;padding:6px}
-footer{border-top:1px solid var(--line);padding-block:22px;color:var(--mute);font-size:14px}
+/* 레시피 카드 */
+dialog{border:0;padding:0;background:var(--paper);color:var(--ink);width:min(680px,calc(100% - 20px));max-height:calc(100% - 20px);box-shadow:6px 8px 0 rgba(0,0,0,.18);border-radius:2px}
+dialog::backdrop{background:rgba(25,23,20,.55)}
+.card{background:repeating-linear-gradient(var(--paper) 0 35px,var(--line) 35px 36px);background-position:0 8px;padding:0 24px 24px 56px;position:relative}
+.card::before{content:"";position:absolute;left:40px;top:0;bottom:0;border-left:1.5px solid var(--margin)}
+.card .hd{background:var(--paper);margin:0 -24px 0 -56px;padding:22px 24px 14px 56px;border-bottom:3px solid var(--red)}
+.card h2{font-size:clamp(34px,5.4vw,46px);padding-right:44px}
+.card .hd p{margin:6px 0 0;color:var(--mute);font-size:15px}
+.close{position:absolute;right:10px;top:10px;width:44px;height:44px;border:0;background:none;font-size:26px;color:var(--ink);z-index:1}
+.card h3{font-size:22px;line-height:36px;margin-top:8px}
+.card ul{list-style:none;margin:0;padding:0;display:flex;flex-wrap:wrap;column-gap:18px}
+.card ul li{line-height:36px;font-size:17px}
+.card ul li.no mark{background:linear-gradient(transparent 45%,var(--hl) 45% 90%,transparent 90%);color:var(--hlink)}
+.card ul li small{color:var(--mute);font-size:13px;margin-left:3px}
+.card ul li.ok::before{content:"✓ ";color:var(--mute)}
+.card ol{list-style:none;margin:0;padding:0;counter-reset:s}
+.card ol li{counter-increment:s}
+.card ol input{position:absolute;opacity:0;pointer-events:none}
+.card ol label{display:flex;gap:10px;line-height:36px;font-size:17px;cursor:pointer}
+.card ol label::before{content:counter(s) ".";font-family:"Nanum Gothic Coding",monospace;font-weight:700;flex:none;width:24px}
+.card ol input:checked+label{text-decoration:line-through 2px var(--red);color:var(--mute)}
+.card ol input:focus-visible+label{outline:2px solid var(--red)}
+.card .done{line-height:36px}
+.card .mact{margin-top:18px;background:var(--paper);padding-top:6px}
 
-/* roulette */
-.pick{display:grid;place-items:center;gap:12px;padding:30px 22px;text-align:center}
-.pick .wheel{font-family:"Black Han Sans",sans-serif;font-size:clamp(38px,8vw,60px);min-height:1.2em;color:var(--red)}
+form.edit{padding:22px 24px 24px;display:grid;gap:14px}
+form.edit h2{font-size:34px;border-bottom:3px solid var(--red);padding-bottom:10px}
+form.edit label{display:grid;gap:4px;font-size:15px}
+form.edit input,form.edit select,form.edit textarea{border:0;border-bottom:1.5px solid var(--ink);background:transparent;padding:8px 2px;font-size:16px;min-height:44px;border-radius:0}
+form.edit select{border:1.5px solid var(--ink);padding:0 8px}
+form.edit textarea{min-height:140px;resize:vertical;border:1.5px solid var(--ink);padding:8px;background:repeating-linear-gradient(transparent 0 27px,var(--line) 27px 28px);line-height:28px}
+form.edit input:focus,form.edit textarea:focus{outline:0;border-color:var(--red)}
+form.edit .row{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px}
+form.edit .hint{color:var(--mute);font-size:13px}
+form.edit .err{color:var(--red);font-size:14px;min-height:1em}
 
-@media(max-width:820px){.hero{grid-template-columns:minmax(0,1fr)}.hero p.lead{margin-bottom:16px}}
-@media(max-width:520px){form.edit .row{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}.inrow button{padding:0 14px}}
-@media(prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
+.pick{padding:30px 24px 26px;text-align:center;position:relative}
+.pick p{margin:0;color:var(--mute)}
+.pick .wheel{font-family:"Do Hyeon",sans-serif;font-size:clamp(44px,9vw,72px);margin:12px 0 18px;min-height:1.1em}
+.pick .mact{justify-content:center}
+
+.toast{position:fixed;left:16px;bottom:16px;background:var(--ink);color:var(--paper);padding:12px 16px;z-index:50;display:flex;gap:14px;align-items:center;max-width:calc(100% - 32px);transform:translateY(160%);visibility:hidden;transition:transform .2s,visibility .2s}
+.toast.on{transform:none;visibility:visible}
+.toast button{border:0;background:none;color:var(--hl);text-decoration:underline;padding:6px}
+footer{border-top:1px solid var(--rule);padding-block:18px 28px;color:var(--mute);font-size:14px}
+
+@media(max-width:860px){.page{grid-template-columns:minmax(0,1fr)}.slip{position:static;transform:none}}
+@media(max-width:520px){form.edit .row{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}.card{padding:0 16px 20px 36px}.card::before{left:24px}.card .hd{margin:0 -16px 0 -36px;padding:20px 16px 12px 36px}.stamp{position:static;display:inline-block;margin-top:6px;transform:rotate(-4deg)}}
+@media(prefers-reduced-motion:reduce){*{transition:none!important}}
 </style>
 </head>
 <body>
-<header>
-  <div class="wrap">
-    <div class="top">
-      <div class="brand">
-        <svg viewBox="0 0 48 48" aria-hidden="true"><path d="M17 12c-2-3 2-5 0-8M24 12c-2-3 2-5 0-8M31 12c-2-3 2-5 0-8" stroke="#fff" stroke-width="2.4" fill="none" stroke-linecap="round" opacity=".8"/><ellipse cx="24" cy="22" rx="19" ry="5" fill="#ffc53d"/><path d="M5 22h38c0 12-8.5 20-19 20S5 34 5 22z" fill="#fff"/><path d="M8 26h32c-1.6 8.6-8 14-16 14S9.6 34.6 8 26z" fill="#f2e2da"/></svg>
-        <b>오늘 뭐 먹지?</b>
-      </div>
-      <span class="sync" id="sync">이 브라우저에 저장 중</span>
-    </div>
-    <div class="hero">
-      <div>
-        <h1>냉장고 속 재료로<br>오늘 메뉴 정하기</h1>
-        <p class="lead">가진 재료를 넣으면 지금 바로 만들 수 있는 요리부터, 한두 개만 더 사면 되는 요리까지 일치율 순으로 골라 드려요.</p>
-        <div class="cta">
-          <button class="big" id="randomBtn" type="button">아무거나 골라줘</button>
-          <button class="ghost" id="addBtn" type="button">내 레시피 추가</button>
-        </div>
-      </div>
-      <form class="fridge" id="fridgeForm" autocomplete="off">
-        <h2>내 냉장고 <small id="fcount"></small></h2>
-        <div class="inrow">
-          <input id="ingIn" placeholder="재료 입력 후 Enter (예: 두부, 양파)" aria-label="재료 입력" enterkeyhint="done">
-          <button type="submit">넣기</button>
-        </div>
-        <div class="chips" id="chips"></div>
-        <div class="sugg" id="sugg"></div>
-        <div class="opts">
-          <label><input type="checkbox" id="basics" checked> 기본 양념은 있다고 치기 <span style="color:var(--mute)">(물·소금·설탕·간장·식용유 등)</span></label>
-          <button class="link" type="button" id="clearBtn">모두 비우기</button>
-        </div>
-      </form>
+<header class="mast wrap">
+  <div class="top mono"><span id="today"></span><span id="sync">이 브라우저에 저장 중</span></div>
+  <div class="name">
+    <h1>오늘 뭐 먹지<span>?</span></h1>
+    <div class="acts">
+      <button class="hot" id="randomBtn" type="button">아무거나 골라줘</button>
+      <button id="addBtn" type="button">+ 레시피 적기</button>
     </div>
   </div>
 </header>
 
-<nav class="tabs" aria-label="보기 선택">
-  <div class="wrap" role="tablist">
-    <button role="tab" data-tab="rec" aria-selected="true">추천 요리</button>
-    <button role="tab" data-tab="all" aria-selected="false">전체 레시피 <span class="n" id="nAll"></span></button>
-    <button role="tab" data-tab="fav" aria-selected="false">즐겨찾기 <span class="n" id="nFav"></span></button>
-    <button role="tab" data-tab="shop" aria-selected="false">장보기 <span class="n" id="nShop"></span></button>
-  </div>
-</nav>
+<div class="page wrap">
+  <aside class="slip" aria-label="내 냉장고">
+    <div class="hd"><b>냉장고 재료</b><small id="slipDate"></small></div>
+    <ul id="chips"></ul>
+    <form id="fridgeForm" autocomplete="off">
+      <input type="text" id="ingIn" placeholder="재료 적고 Enter" aria-label="재료 입력" enterkeyhint="done">
+      <button type="submit">넣기</button>
+    </form>
+    <div class="tot"><span>합계</span><span id="fcount">0가지</span></div>
+    <div class="sugg" id="sugg"></div>
+    <label><input type="checkbox" id="basics" checked> 물, 소금, 설탕, 간장, 식용유 같은 기본 양념은 있다고 치기</label>
+    <button class="clr" type="button" id="clearBtn">목록 다 지우기</button>
+  </aside>
 
-<main class="wrap" id="main">
-  <div class="bar" id="filterBar">
-    <input type="search" id="q" placeholder="요리 이름이나 재료로 검색" aria-label="검색">
-    <select id="time" aria-label="조리 시간">
-      <option value="0">조리 시간 전체</option>
-      <option value="10">10분 이내</option>
-      <option value="20">20분 이내</option>
-      <option value="30">30분 이내</option>
-    </select>
-    <div class="seg" id="cats"></div>
-  </div>
-  <div id="view"></div>
-</main>
+  <main>
+    <nav class="tabs" role="tablist" aria-label="보기 선택">
+      <button role="tab" data-tab="rec" aria-selected="true">추천</button>
+      <button role="tab" data-tab="all" aria-selected="false">전체 메뉴<span class="n" id="nAll"></span></button>
+      <button role="tab" data-tab="fav" aria-selected="false">즐겨찾기<span class="n" id="nFav"></span></button>
+      <button role="tab" data-tab="shop" aria-selected="false">장보기<span class="n" id="nShop"></span></button>
+    </nav>
+    <div class="bar" id="filterBar">
+      <input type="search" id="q" placeholder="요리 이름이나 재료로 찾기" aria-label="검색">
+      <select id="time" aria-label="조리 시간">
+        <option value="0">시간 상관없음</option>
+        <option value="10">10분 안에</option>
+        <option value="20">20분 안에</option>
+        <option value="30">30분 안에</option>
+      </select>
+      <div class="cats" id="cats"></div>
+    </div>
+    <div id="view"></div>
+  </main>
+</div>
 
-<footer><div class="wrap">오늘 뭐 먹지? 2.0 · 2025년 1학년 Java·MySQL 콘솔 프로젝트를 웹으로 다시 만든 버전 · 기본 레시피는 집에서 쉽게 만드는 예시예요</div></footer>
+<footer><div class="wrap">오늘 뭐 먹지? 2.0 · 1학년 때 Java·MySQL로 만든 콘솔 프로그램을 웹으로 다시 만들었어요 · 기본 레시피는 집에서 쉽게 만드는 예시예요</div></footer>
 
 <dialog id="dlg"></dialog>
 <div class="toast" id="toast" role="status" aria-live="polite"><span id="toastMsg"></span><button id="toastUndo" type="button" hidden>되돌리기</button></div>
@@ -317,29 +312,25 @@ function score(r, h){
   return {missing, own, real, pct: Math.round(own / need.length * 100)};
 }
 
+
 /* ---------- 렌더 ---------- */
-function card(r, sc){
+const heart = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 20s-7-4.4-9.2-8.6C1.2 8.2 3.2 4.5 6.8 4.5c2.1 0 3.6 1.2 5.2 3 1.6-1.8 3.1-3 5.2-3 3.6 0 5.6 3.7 4 6.9C19 15.6 12 20 12 20z"/></svg>';
+function item(r, sc){
   const h = have();
-  const color = CATS[r.cat] || '#c42e1d';
   const fav = S.favs.includes(r.id);
   const shown = r.ings.filter(i => !(S.basics && BASICS.includes(norm(i))));
-  const tags = shown.slice(0, 7).map(i => `<span class="${h.has(norm(i)) ? 'ok' : (sc ? 'no' : '')}">${esc(i)}</span>`).join('') + (shown.length > 7 ? `<span>+${shown.length-7}</span>` : '');
-  let st = '';
-  if (sc) st = sc.missing.length === 0 ? '<div class="status ready">지금 바로 만들 수 있어요</div>' : `<div class="status near">${esc(sc.missing.join(', '))}만 있으면 돼요</div>`;
-  return `<article class="card">
-    <button class="open" data-open="${esc(r.id)}" aria-label="${esc(r.name)} 레시피 보기">
-      <div class="plate" style="background:${color}">
-        <div class="dish" aria-hidden="true"><span style="color:${color}">${esc([...r.name][0])}</span></div>
-        <div class="meta"><b>${esc(r.cat)}</b>${esc(r.min)}분 · ${esc(r.lv)} · ${esc(r.serv)}인분</div>
-        ${sc ? `<div class="ring" style="--p:${sc.pct}"><i>${sc.pct}%</i></div>` : ''}
-      </div>
-      <div class="body">
-        <h3>${esc(r.name)} ${r.base ? (r.edited ? '<span class="mine">수정함</span>' : '') : '<span class="mine">내 레시피</span>'}</h3>
-        ${st}
-        <div class="tags" style="padding-right:48px">${tags}</div>
-      </div>
+  const ing = shown.map(i => h.has(norm(i)) || !sc ? `<s>${esc(i)}</s>` : `<mark>${esc(i)}</mark>`).join(', ');
+  let extra = '';
+  if (sc && !sc.missing.length) extra = '<span class="stamp">바로 OK</span>';
+  else if (sc && sc.missing.length <= 2) extra = `<div class="need">${esc(sc.missing.join(', '))}만 사면 돼요</div>`;
+  return `<article class="item">
+    <button class="open" data-open="${esc(r.id)}">
+      <div class="ln"><h3>${esc(r.name)}</h3><i></i><b>${esc(r.min)}분</b></div>
+      <div class="sub">${esc(r.cat)} · ${esc(r.lv)} · ${esc(r.serv)}인분${sc ? ` · 재료 ${sc.own}/${r.ings.length}` : ''}${r.base ? (r.edited ? '<span class="mine">고쳐 씀</span>' : '') : '<span class="mine">내 레시피</span>'}</div>
+      <div class="ing">${ing}</div>
+      ${extra}
     </button>
-    <button class="fav" data-fav="${esc(r.id)}" aria-pressed="${fav}" aria-label="즐겨찾기"><svg viewBox="0 0 24 24"><path d="M12 20s-7-4.4-9.2-8.6C1.2 8.2 3.2 4.5 6.8 4.5c2.1 0 3.6 1.2 5.2 3 1.6-1.8 3.1-3 5.2-3 3.6 0 5.6 3.7 4 6.9C19 15.6 12 20 12 20z"/></svg></button>
+    <button class="fav" data-fav="${esc(r.id)}" aria-pressed="${fav}" aria-label="${esc(r.name)} 즐겨찾기">${heart}</button>
   </article>`;
 }
 function filtered(list){
@@ -348,49 +339,49 @@ function filtered(list){
     (!q || r.name.includes(q) || r.ings.some(i => norm(i).includes(nq)) || r.opt.some(i => norm(i).includes(nq))));
 }
 const blank = (t, d, btn) => `<div class="blank"><h3>${t}</h3><p>${d}</p>${btn||''}</div>`;
+const sec = (title, note, small, body) => `<section class="sec"><div class="h"><h2>${title}</h2>${note ? `<span class="pen">${note}</span>` : ''}<small>${small}</small></div>${body}</section>`;
 
 function render(){
   const all = recipes();
-  $('nAll').textContent = all.length; $('nFav').textContent = S.favs.filter(id => all.some(r => r.id === id)).length;
-  const left = S.shop.filter(s => !s.done).length; $('nShop').textContent = left;
+  $('nAll').textContent = all.length; $('nFav').textContent = S.favs.filter(id => all.some(r => r.id === id)).length || '';
+  const left = S.shop.filter(s => !s.done).length; $('nShop').textContent = left || '';
   $('filterBar').hidden = tab === 'shop';
   document.querySelectorAll('nav.tabs button').forEach(b => b.setAttribute('aria-selected', b.dataset.tab === tab));
   $('cats').innerHTML = ['전체', ...Object.keys(CATS)].map(c => `<button type="button" data-cat="${c}" aria-pressed="${c===cat}">${c}</button>`).join('');
   renderFridge();
   const v = $('view');
   if (tab === 'rec') {
-    if (!S.fridge.length) { v.innerHTML = blank('냉장고가 비어 있어요', '위에 가진 재료를 넣으면 만들 수 있는 요리를 찾아 드려요. 추천 재료를 눌러도 돼요.'); return; }
+    if (!S.fridge.length) { v.innerHTML = blank('냉장고 목록이 비었어요', '왼쪽 영수증에 가진 재료를 적어 주세요. 그 재료로 만들 수 있는 요리를 여기에 적어 드릴게요.'); return; }
     const h = have();
     const rows = filtered(all).map(r => ({r, s: score(r, h)})).filter(x => x.s.real > 0);
     const ready = rows.filter(x => !x.s.missing.length).sort((a,b) => b.s.real - a.s.real || a.r.min - b.r.min);
     const near = rows.filter(x => x.s.missing.length && x.s.missing.length <= 2).sort((a,b) => a.s.missing.length - b.s.missing.length || b.s.pct - a.s.pct);
     const far = rows.filter(x => x.s.missing.length > 2).sort((a,b) => b.s.pct - a.s.pct).slice(0, 6);
-    let html = '';
-    html += `<section class="sec"><h2>바로 만들 수 있어요 <small>${ready.length}개 · 가진 재료만으로 충분해요</small></h2>${ready.length ? `<div class="grid">${ready.map(x => card(x.r, x.s)).join('')}</div>` : blank('아직 딱 맞는 요리가 없어요', '재료를 조금 더 넣어 보거나, 아래에서 한두 개만 사면 되는 요리를 확인해 보세요.')}</section>`;
-    if (near.length) html += `<section class="sec"><h2>한두 개만 더 있으면 <small>${near.length}개 · 빨간 재료만 사면 돼요</small></h2><div class="grid">${near.map(x => card(x.r, x.s)).join('')}</div></section>`;
-    if (far.length) html += `<section class="sec"><h2>이런 요리도 있어요 <small>재료가 조금 더 필요해요</small></h2><div class="grid">${far.map(x => card(x.r, x.s)).join('')}</div></section>`;
-    if (!rows.length) html = blank('검색 조건에 맞는 요리가 없어요', '분류나 조리 시간 필터를 풀어 보세요.');
+    if (!rows.length) { v.innerHTML = blank('조건에 맞는 요리가 없어요', '분류나 시간 조건을 풀어 보세요.'); return; }
+    let html = sec('지금 바로', ready.length ? '이건 된다!' : '', `${ready.length}개`, ready.length ? `<div class="menu">${ready.map(x => item(x.r, x.s)).join('')}</div>` : blank('딱 맞는 요리는 아직 없어요', '아래에서 한두 개만 사면 되는 요리를 보세요.'));
+    if (near.length) html += sec('장 보고 나서', '형광펜 친 것만 사 오기', `${near.length}개`, `<div class="menu">${near.map(x => item(x.r, x.s)).join('')}</div>`);
+    if (far.length) html += sec('언젠가는', '', '재료가 좀 더 필요해요', `<div class="menu">${far.map(x => item(x.r, x.s)).join('')}</div>`);
     v.innerHTML = html;
   } else if (tab === 'all') {
     const list = filtered(all).sort((a,b) => (a.base - b.base) || a.name.localeCompare(b.name, 'ko'));
-    v.innerHTML = list.length ? `<div class="grid">${list.map(r => card(r)).join('')}</div>` : blank('찾는 레시피가 없어요', '검색어를 바꾸거나 직접 추가해 보세요.', '<button class="btn pri" data-act="add">레시피 추가</button>');
+    v.innerHTML = list.length ? `<div class="menu">${list.map(r => item(r)).join('')}</div>` : blank('찾는 레시피가 없어요', '검색어를 바꾸거나 직접 적어 보세요.', '<button class="btn pri" data-act="add">+ 레시피 적기</button>');
   } else if (tab === 'fav') {
     const list = filtered(all.filter(r => S.favs.includes(r.id)));
-    v.innerHTML = list.length ? `<div class="grid">${list.map(r => card(r, S.fridge.length ? score(r, have()) : null)).join('')}</div>` : blank('아직 즐겨찾기한 요리가 없어요', '마음에 드는 요리 카드의 하트를 누르면 여기 모여요.');
+    v.innerHTML = list.length ? `<div class="menu">${list.map(r => item(r, S.fridge.length ? score(r, have()) : null)).join('')}</div>` : blank('즐겨찾기한 요리가 없어요', '메뉴 옆 하트를 누르면 여기에 모여요.');
   } else {
-    v.innerHTML = `<div class="shop"><section class="sec"><h2>장보기 목록 <small>${left}개 남음</small></h2>
-      <form class="inrow" id="shopForm" style="margin-bottom:14px"><input id="shopIn" placeholder="직접 추가 (예: 우유)" aria-label="장보기 항목 추가"><button type="submit">추가</button></form>
-      ${S.shop.length ? `<ul>${S.shop.map((s,i) => `<li class="${s.done?'done':''}"><input type="checkbox" id="sh${i}" data-shop="${i}" ${s.done?'checked':''}><span><label for="sh${i}">${esc(s.name)}</label> ${s.for ? `<small>· ${esc(s.for)}</small>` : ''}</span><button class="x" data-shopdel="${i}" aria-label="${esc(s.name)} 삭제">×</button></li>`).join('')}</ul>
+    v.innerHTML = `<div class="shop">${sec('장보기', left ? '' : '', `${left}개 남음`, `
+      <form id="shopForm"><input id="shopIn" placeholder="살 것 적기 (예: 우유)" aria-label="장보기 항목 추가"><button type="submit">추가</button></form>
+      ${S.shop.length ? `<ul>${S.shop.map((s,i) => `<li class="${s.done?'done':''}"><input type="checkbox" id="sh${i}" data-shop="${i}" ${s.done?'checked':''}><span><label for="sh${i}">${esc(s.name)}</label> ${s.for ? `<small>${esc(s.for)}용</small>` : ''}</span><button class="x" data-shopdel="${i}" aria-label="${esc(s.name)} 지우기">×</button></li>`).join('')}</ul>
       <div class="mact"><button class="btn pri" data-act="copyshop">목록 복사</button><button class="btn" data-act="tofridge">산 것 냉장고에 넣기</button><button class="btn warn" data-act="clearshop">산 것 지우기</button></div>`
-      : blank('살 것이 없어요', '레시피에서 \'부족한 재료 장보기에 담기\'를 누르면 여기에 모여요.')}</section></div>`;
+      : blank('살 게 없어요', '레시피 카드에서 \'없는 재료 장보기에 담기\'를 누르면 여기에 적혀요.')}`)}</div>`;
   }
 }
 function renderFridge(){
-  $('chips').innerHTML = S.fridge.length ? S.fridge.map((f,i) => `<span class="chip">${esc(f)}<button type="button" data-rm="${i}" aria-label="${esc(f)} 빼기">×</button></span>`).join('') : '<span class="empty-chip">아직 넣은 재료가 없어요</span>';
+  $('chips').innerHTML = S.fridge.length ? S.fridge.map((f,i) => `<li><span>${esc(f)}</span><button type="button" data-rm="${i}" aria-label="${esc(f)} 빼기">×</button></li>`).join('') : '<li class="none">아직 적은 재료가 없어요</li>';
   const owned = new Set(S.fridge.map(norm));
   const s = SUGG.filter(x => !owned.has(x)).slice(0, 10);
-  $('sugg').innerHTML = (S.demo && S.fridge.length ? '예시 재료가 들어 있어요. ' : '') + (s.length ? '자주 쓰는 재료: ' + s.map(x => `<button type="button" data-sg="${x}">+ ${x}</button>`).join('') : '');
-  $('fcount').textContent = S.fridge.length ? S.fridge.length + '가지' : '';
+  $('sugg').innerHTML = (S.demo && S.fridge.length ? '<span class="pen note" style="display:block;font-size:20px">↑ 예시로 적어 둔 재료예요</span>' : '') + (s.length ? '자주 쓰는 것: ' + s.map(x => `<button type="button" data-sg="${x}">${x}</button>`).join(' ') : '');
+  $('fcount').textContent = S.fridge.length + '가지';
   $('basics').checked = S.basics;
 }
 
@@ -399,21 +390,20 @@ let curId = null;
 function openRecipe(id){
   const r = recipes().find(x => x.id === id); if (!r) return;
   curId = id;
-  const h = have(), sc = score(r, h), color = CATS[r.cat] || '#c42e1d';
+  const h = have(), sc = score(r, h);
   const fav = S.favs.includes(id);
-  const li = (i, opt) => { const ok = h.has(norm(i)); return `<li class="${ok ? '' : (opt ? '' : 'no')}"><i>${ok ? '✓' : (opt ? '+' : '!')}</i>${esc(i)}${opt ? '<small>선택</small>' : (BASICS.includes(norm(i)) ? '<small>기본</small>' : '')}</li>`; };
-  $('dlg').innerHTML = `<div class="mhead" style="background:${color}">
-      <h2>${esc(r.name)}</h2><p>${esc(r.cat)} · ${esc(r.min)}분 · ${esc(r.lv)} · ${esc(r.serv)}인분 · 재료 ${sc.own}/${r.ings.length} 보유</p>
-      <button class="close" data-act="close" aria-label="닫기">×</button></div>
-    <div class="mbody">
-      <section><h3>필요한 재료</h3><ul class="ings">${r.ings.map(i => li(i)).join('')}${r.opt.map(i => li(i, true)).join('')}</ul></section>
-      <section><h3>조리 순서</h3><div class="prog"><div id="prog" style="width:0"></div></div>
-        <ol class="steps">${r.steps.map((s,i) => `<li><input type="checkbox" id="st${i}" data-step><label for="st${i}">${esc(s)}</label></li>`).join('')}</ol></section>
+  const li = (i, opt) => { const ok = h.has(norm(i)); return `<li class="${ok ? 'ok' : (opt ? '' : 'no')}">${ok || opt ? esc(i) : `<mark>${esc(i)}</mark>`}${opt ? '<small>(있으면)</small>' : ''}</li>`; };
+  $('dlg').innerHTML = `<div class="card">
+      <button class="close" data-act="close" aria-label="닫기">×</button>
+      <div class="hd"><h2>${esc(r.name)}</h2><p>${esc(r.cat)} · ${esc(r.min)}분 · ${esc(r.lv)} · ${esc(r.serv)}인분 · 재료 ${sc.own}/${r.ings.length} 있음</p></div>
+      <h3>재료</h3><ul>${r.ings.map(i => li(i)).join('')}${r.opt.map(i => li(i, true)).join('')}</ul>
+      <h3>만드는 법 <span class="pen" id="prog" style="font-size:22px"></span></h3>
+      <ol>${r.steps.map((s,i) => `<li><input type="checkbox" id="st${i}" data-step><label for="st${i}">${esc(s)}</label></li>`).join('')}</ol>
       <div class="mact">
-        <button class="btn pri" data-act="favtoggle">${fav ? '즐겨찾기 해제' : '즐겨찾기에 추가'}</button>
-        ${sc.missing.length ? `<button class="btn" data-act="toshop">부족한 재료 ${sc.missing.length}개 장보기에 담기</button>` : ''}
-        <button class="btn" data-act="edit">수정</button>
-        <button class="btn warn" data-act="del">삭제</button>
+        <button class="btn pri" data-act="favtoggle">${fav ? '즐겨찾기 빼기' : '즐겨찾기'}</button>
+        ${sc.missing.length ? `<button class="btn" data-act="toshop">없는 재료 ${sc.missing.length}개 장보기에 담기</button>` : ''}
+        <button class="btn" data-act="edit">고치기</button>
+        <button class="btn warn" data-act="del">지우기</button>
       </div>
     </div>`;
   if (!$('dlg').open) $('dlg').showModal();
@@ -423,14 +413,14 @@ function openRecipe(id){
 function openEdit(id){
   const r = id ? recipes().find(x => x.id === id) : null;
   $('dlg').innerHTML = `<form class="edit" id="editForm" novalidate>
-    <h2>${r ? '레시피 수정' : '새 레시피 추가'}</h2>
+    <h2>${r ? '레시피 고치기' : '새 레시피 적기'}</h2>
     <label>요리 이름<input id="eName" required maxlength="30" value="${esc(r?.name)}" placeholder="예: 버터 간장 계란밥"></label>
     <div class="row">
       <label>분류<select id="eCat">${Object.keys(CATS).map(c => `<option ${r?.cat===c?'selected':''}>${c}</option>`).join('')}</select></label>
       <label>조리 시간(분)<input id="eMin" type="number" min="1" max="600" inputmode="numeric" value="${esc(r?.min ?? 15)}"></label>
       <label>인분<input id="eServ" type="number" min="1" max="20" inputmode="numeric" value="${esc(r?.serv ?? 1)}"></label>
+      <label>난이도<select id="eLv">${['쉬움','보통','어려움'].map(c => `<option ${r?.lv===c?'selected':''}>${c}</option>`).join('')}</select></label>
     </div>
-    <label>난이도<select id="eLv">${['쉬움','보통','어려움'].map(c => `<option ${r?.lv===c?'selected':''}>${c}</option>`).join('')}</select></label>
     <label>필요한 재료 <span class="hint">쉼표나 띄어쓰기로 구분 (예: 계란, 밥, 버터, 간장)</span><input id="eIngs" value="${esc(r?.ings.join(', '))}"></label>
     <label>있으면 좋은 재료 <span class="hint">선택, 추천 계산에는 안 들어가요</span><input id="eOpt" value="${esc(r?.opt.join(', '))}"></label>
     <label>조리 순서 <span class="hint">한 줄에 한 단계씩</span><textarea id="eSteps">${esc(r?.steps.join('\n'))}</textarea></label>
@@ -469,7 +459,7 @@ function randomPick(){
   const h = have(); let pool = recipes();
   const ready = S.fridge.length ? pool.filter(r => !score(r, h).missing.length) : [];
   if (ready.length) pool = ready;
-  $('dlg').innerHTML = `<div class="pick"><button class="close" data-act="close" aria-label="닫기" style="background:var(--card);color:var(--ink)">×</button>
+  $('dlg').innerHTML = `<div class="pick"><button class="close" data-act="close" aria-label="닫기">×</button>
     <p style="margin:0;color:var(--mute)">${ready.length ? '지금 만들 수 있는 요리 중에서' : '전체 레시피 중에서'} 고르는 중…</p>
     <div class="wheel" id="wheel">…</div><div class="mact" id="pickAct" hidden><button class="btn pri" id="pickGo">레시피 보기</button><button class="btn" id="pickAgain">다시 뽑기</button></div></div>`;
   if (!$('dlg').open) $('dlg').showModal();
@@ -540,7 +530,7 @@ document.addEventListener('click', e => {
 });
 document.addEventListener('change', e => {
   if (e.target.dataset.shop !== undefined) { const s = S.shop[+e.target.dataset.shop]; if (s) { s.done = e.target.checked; savePrefs(); render(); } }
-  if (e.target.dataset.step !== undefined) { const b = [...document.querySelectorAll('[data-step]')]; const p = b.filter(x => x.checked).length / b.length * 100; $('prog').style.width = p + '%'; if (p === 100) toast('완성! 맛있게 드세요'); }
+  if (e.target.dataset.step !== undefined) { const b = [...document.querySelectorAll('[data-step]')]; const k = b.filter(x => x.checked).length, p = k / b.length * 100; $('prog').textContent = k ? (p === 100 ? '다 했다!' : k + '/' + b.length + ' 했음') : ''; if (p === 100) toast('완성! 맛있게 드세요'); }
 });
 document.addEventListener('submit', e => {
   if (e.target.id === 'editForm') submitEdit(e);
@@ -549,6 +539,7 @@ document.addEventListener('submit', e => {
 $('dlg').addEventListener('click', e => { if (e.target === $('dlg')) $('dlg').close(); });
 $('dlg').addEventListener('close', () => { curId = null; });
 
+{ const d = new Date(), w = '일월화수목금토'[d.getDay()]; $('today').textContent = `${d.getFullYear()}년 ${d.getMonth()+1}월 ${d.getDate()}일 ${w}요일`; $('slipDate').textContent = `${d.getMonth()+1}/${d.getDate()} ${String(d.getHours()).padStart(2,'0')}:${String(d.getMinutes()).padStart(2,'0')} 점검`; }
 render();
 
 /* ---------- 계정별 저장(가능할 때) ---------- */
