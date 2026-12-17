@@ -19,8 +19,50 @@
 | 추가·즐겨찾기만 가능 | 수정·삭제·되돌리기, 장보기, 필터, 랜덤 추천 |
 | DB 비밀번호가 코드에 포함 | 비밀 정보 없음 |
 
+## 폴더 구조
+```
+whattoeat-web/
+├── index.html            # 화면 뼈대 (마크업만)
+├── css/
+│   └── style.css         # 디자인 (영수증, 메뉴판, 줄 노트 카드, 다크 모드)
+└── js/
+    ├── main.js           # 시작점: 버튼·입력 이벤트 연결, 첫 화면 그리기
+    ├── data/
+    │   └── recipes.js    # 기본 레시피 32개, 분류, 기본 양념, 재료 동의어 사전
+    ├── core/             # 화면과 상관없는 로직
+    │   ├── recommend.js  # 추천 알고리즘 (일치율 계산, 바로/장보고/언젠가 분류)
+    │   ├── store.js      # 상태(S)와 저장 (localStorage, Claude 계정 저장소)
+    │   └── actions.js    # 냉장고·즐겨찾기·장보기 상태 변경
+    └── ui/               # 화면 그리기
+        ├── dom.js        # 공통 도구 ($, HTML 이스케이프, 알림·되돌리기)
+        ├── render.js     # 메인 화면 (영수증, 탭, 메뉴판, 장보기)
+        └── dialogs.js    # 팝업 (레시피 카드, 레시피 적기/고치기, 랜덤 뽑기)
+```
+
+의존 방향은 `main → ui → core → data` 한쪽으로만 흘러요. `core/recommend.js`는 순수 함수라서 화면 없이도 테스트할 수 있어요.
+
+원본 Java 코드와 비교하면 이렇게 이어져요.
+
+| 원본 (Java) | 2.0 (JS) |
+|---|---|
+| `Recipe.java` | `data/recipes.js`의 레시피 객체 |
+| `RecipeManager.findRecipes()` | `core/recommend.js`의 `recommend()` |
+| `RecipeManager.saveRecipe()` / `loadRecipes()` | `core/store.js`의 `saveRecipe()` / `recipes()` |
+| `FavoriteManager` | `core/actions.js`의 `toggleFav()` |
+| `Main.java` (메뉴 반복문) | `main.js` (이벤트 연결) |
+
 ## 실행
-`index.html`을 브라우저로 열면 바로 동작합니다. 데이터는 브라우저(localStorage)에 저장됩니다.
+ES 모듈(`import`)을 쓰기 때문에 `index.html`을 더블클릭하면 브라우저 보안 정책으로 스크립트가 막혀요. 아래처럼 로컬 서버로 열어 주세요.
+
+```bash
+# 방법 1: Python
+python -m http.server 8000
+# 방법 2: Node
+npx serve .
+```
+그다음 브라우저에서 `http://localhost:8000` 을 열면 돼요. VS Code의 Live Server 확장으로 열어도 되고, GitHub Pages에 올리면 바로 동작해요.
+
+데이터는 브라우저(localStorage)에 저장돼요.
 
 ## 기술
-HTML, CSS, JavaScript (프레임워크 없이 단일 파일)
+HTML, CSS, JavaScript (ES 모듈, 프레임워크 없음)

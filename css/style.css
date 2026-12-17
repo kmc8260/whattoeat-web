@@ -1,0 +1,168 @@
+/* 오늘 뭐 먹지? 스타일
+   테마: 냉장고 영수증 + 식당 메뉴판 + 줄 노트 */
+
+:root{color-scheme:light dark;
+--bg:light-dark(#f3f2ee,#1a1917);--paper:light-dark(#ffffff,#24221f);--ink:light-dark(#191714,#ece8df);--mute:light-dark(#6f6a62,#a29c91);
+--rule:light-dark(#191714,#ece8df);--faint:light-dark(#d9d5cc,#3a3732);--red:light-dark(#d2291c,#ff6a5a);--hl:light-dark(#fff066,#6b5f00);--hlink:light-dark(#191714,#fff6b0);
+--line:light-dark(#dbe6f2,#2e3640);--margin:light-dark(#f0a7a0,#7a3a34)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+[hidden]{display:none!important}
+html{scroll-padding-top:60px}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 "Gowun Dodum","Noto Sans KR",system-ui,sans-serif;overflow-x:clip;word-break:keep-all;overflow-wrap:anywhere}
+h1,h2,h3{font-family:"Do Hyeon",sans-serif;font-weight:400;line-height:1.05;margin:0}
+button,input,select,textarea{font:inherit;color:inherit}
+button{cursor:pointer}
+:focus-visible{outline:2px solid var(--red);outline-offset:2px}
+.mono{font-family:"Nanum Gothic Coding",ui-monospace,monospace}
+.pen{font-family:"Nanum Pen Script",cursive;color:var(--red);font-size:24px;line-height:1}
+.wrap{max-width:1240px;margin:0 auto;padding-left:max(4vw,16px);padding-right:max(4vw,16px)}
+
+/* 마스트헤드 */
+.mast{padding-top:clamp(18px,3vw,34px)}
+.mast .top{display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap;font-size:14px;color:var(--mute);border-bottom:1px solid var(--rule);padding-bottom:8px}
+.mast .name{display:flex;align-items:flex-end;justify-content:space-between;gap:16px;flex-wrap:wrap;padding:14px 0 12px;border-bottom:4px double var(--rule)}
+.mast h1{font-size:clamp(44px,8vw,92px);letter-spacing:-.01em}
+.mast h1 span{color:var(--red)}
+.acts{display:flex;gap:18px;flex-wrap:wrap;padding-bottom:8px}
+.acts button{border:0;background:none;padding:8px 0;font-size:17px;border-bottom:2px solid var(--ink);min-height:44px}
+.acts button.hot{color:var(--red);border-color:var(--red)}
+.acts button:hover{background:var(--hl)}
+
+.page{display:grid;grid-template-columns:330px minmax(0,1fr);gap:clamp(24px,4vw,52px);align-items:start;padding-top:28px;padding-bottom:64px}
+
+/* 영수증 */
+.slip{position:sticky;top:16px;background:var(--paper);padding:22px 20px 30px;font-family:"Nanum Gothic Coding",monospace;font-size:15px;box-shadow:0 1px 0 var(--faint),3px 4px 0 rgba(0,0,0,.06);
+  -webkit-mask:linear-gradient(#000 0 0) top/100% calc(100% - 10px) no-repeat,conic-gradient(from -45deg at bottom,#0000,#000 1deg 89deg,#0000 90deg) bottom/16px 10px repeat-x;
+  mask:linear-gradient(#000 0 0) top/100% calc(100% - 10px) no-repeat,conic-gradient(from -45deg at bottom,#0000,#000 1deg 89deg,#0000 90deg) bottom/16px 10px repeat-x;transform:rotate(-.6deg)}
+.slip .hd{text-align:center;border-bottom:1px dashed var(--ink);padding-bottom:10px;margin-bottom:6px}
+.slip .hd b{display:block;font-size:17px}
+.slip .hd small{color:var(--mute);font-size:13px}
+.slip ul{list-style:none;margin:0;padding:0}
+.slip li{display:flex;align-items:center;gap:6px;border-bottom:1px dotted var(--faint);min-height:40px}
+.slip li span{flex:1}
+.slip li button{border:0;background:none;width:36px;height:36px;color:var(--mute);font-size:18px}
+.slip li button:hover{color:var(--red)}
+.slip .none{color:var(--mute);padding:10px 0;font-size:14px}
+.slip form{display:flex;gap:6px;margin-top:10px}
+.slip input[type=text]{flex:1;border:0;border-bottom:1.5px solid var(--ink);background:transparent;height:44px;padding:0 2px;font-size:16px;font-family:inherit;border-radius:0}
+.slip input[type=text]:focus{outline:0;border-color:var(--red)}
+.slip form button{border:1.5px solid var(--ink);background:var(--ink);color:var(--paper);padding:0 12px;height:44px;font-family:inherit}
+.slip .tot{display:flex;justify-content:space-between;border-top:1px dashed var(--ink);margin-top:14px;padding-top:8px;font-weight:700}
+.sugg{margin-top:14px;font-size:13px;color:var(--mute);line-height:2}
+.sugg button{border:0;background:none;padding:2px 4px;font-family:inherit;font-size:14px;color:var(--ink);text-decoration:underline dotted;min-height:32px}
+.sugg button:hover{background:var(--hl)}
+.slip label{display:flex;gap:8px;align-items:flex-start;margin-top:12px;font-size:13px;color:var(--mute);cursor:pointer}
+.slip label input{width:18px;height:18px;margin:2px 0 0;accent-color:var(--ink);flex:none}
+.slip .clr{border:0;background:none;color:var(--mute);font-family:inherit;font-size:13px;text-decoration:underline;padding:8px 0;margin-top:4px}
+.slip .note{display:block;margin-top:10px;font-size:20px}
+#prog{font-size:22px}
+
+/* 탭, 필터 */
+nav.tabs{display:flex;gap:22px;overflow-x:auto;border-bottom:1px solid var(--rule);margin-bottom:16px}
+nav.tabs button{flex:none;border:0;background:none;padding:6px 0 10px;font-family:"Do Hyeon",sans-serif;font-size:22px;color:var(--mute);border-bottom:3px solid transparent;margin-bottom:-1px;min-height:44px}
+nav.tabs button[aria-selected=true]{color:var(--ink);border-bottom-color:var(--ink)}
+nav.tabs .n{font-family:"Nanum Gothic Coding",monospace;font-size:14px;margin-left:3px}
+.bar{display:flex;gap:14px;flex-wrap:wrap;align-items:center;margin-bottom:22px;font-size:15px}
+.bar input[type=search]{flex:1 1 200px;border:0;border-bottom:1.5px solid var(--ink);background:transparent;height:44px;font-size:16px;border-radius:0;padding:0 2px}
+.bar input[type=search]:focus{outline:0;border-color:var(--red)}
+.bar select{border:1.5px solid var(--ink);background:var(--paper);height:42px;padding:0 8px;font-size:15px;border-radius:0}
+.cats{display:flex;flex-wrap:wrap;align-items:center}
+.cats button{border:0;background:none;padding:6px 8px;min-height:40px;color:var(--mute)}
+.cats button+button::before{content:"·";margin-right:10px;margin-left:-6px;color:var(--faint)}
+.cats button[aria-pressed=true]{color:var(--ink);text-decoration:underline 2px;text-underline-offset:5px}
+
+/* 메뉴판 */
+.sec{margin-bottom:38px}
+.sec .h{display:flex;align-items:baseline;gap:12px;flex-wrap:wrap;border-bottom:1.5px solid var(--rule);padding-bottom:6px;margin-bottom:4px}
+.sec h2{font-size:clamp(28px,3.4vw,36px)}
+.sec .h small{color:var(--mute);font-size:14px}
+.menu{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,380px),1fr));column-gap:40px}
+.item{position:relative;border-bottom:1px solid var(--faint)}
+.item .open{all:unset;cursor:pointer;display:block;padding:14px 50px 14px 0}
+.item .open:focus-visible{outline:2px solid var(--red);outline-offset:2px}
+.item .open:hover h3{text-decoration:underline 2px;text-underline-offset:4px}
+.ln{display:flex;align-items:baseline;gap:8px}
+.ln h3{font-size:24px;flex:none;max-width:70%}
+.ln i{flex:1;border-bottom:2px dotted var(--faint);transform:translateY(-5px)}
+.ln b{font-family:"Nanum Gothic Coding",monospace;font-weight:700;font-size:15px;flex:none}
+.sub{font-size:14px;color:var(--mute);margin-top:3px}
+.ing{margin-top:6px;font-size:15px;line-height:1.8}
+.ing s{text-decoration:none;color:var(--mute)}
+.ing mark{background:linear-gradient(transparent 45%,var(--hl) 45% 90%,transparent 90%);color:var(--hlink);padding:0 2px}
+.stamp{position:absolute;right:56px;top:12px;font-family:"Do Hyeon",sans-serif;color:var(--red);border:2px solid var(--red);padding:2px 8px 0;font-size:15px;transform:rotate(-7deg);opacity:.9;pointer-events:none;border-radius:3px}
+.need{color:var(--red);font-size:15px;margin-top:4px}
+.mine{font-family:"Nanum Pen Script",cursive;color:var(--red);font-size:20px;margin-left:6px}
+.fav{position:absolute;right:0;top:10px;width:44px;height:44px;border:0;background:none;display:grid;place-items:center}
+.fav svg{width:22px;height:22px;fill:none;stroke:var(--mute);stroke-width:1.6}
+.fav[aria-pressed=true] svg{fill:var(--red);stroke:var(--red)}
+.blank{padding:28px 0;color:var(--mute);max-width:34em}
+.blank h3{color:var(--ink);font-size:26px;margin-bottom:6px}
+.btn{border:1.5px solid var(--ink);background:var(--paper);padding:9px 16px;min-height:44px;border-radius:0}
+.btn.pri{background:var(--ink);color:var(--paper)}
+.btn.warn{color:var(--red);border-color:var(--red)}
+.btn:hover{background:var(--hl);color:var(--hlink)}
+.mact{display:flex;flex-wrap:wrap;gap:8px}
+
+/* 장보기 */
+.shop{max-width:600px}
+.shop ul{list-style:none;padding:0;margin:0 0 18px}
+.shop li{display:flex;align-items:center;gap:12px;border-bottom:1px solid var(--faint);min-height:50px}
+.shop li span{flex:1;font-size:18px}
+.shop li small{color:var(--mute);font-size:14px}
+.shop li.done span label{text-decoration:line-through 2px var(--red);color:var(--mute)}
+.shop input[type=checkbox]{width:22px;height:22px;accent-color:var(--ink)}
+.shop .x{border:0;background:none;color:var(--mute);width:44px;height:44px;font-size:20px}
+.shop form{display:flex;gap:8px;margin:8px 0 14px}
+.shop form input{flex:1;border:0;border-bottom:1.5px solid var(--ink);background:transparent;height:44px;font-size:16px;border-radius:0}
+.shop form button{border:1.5px solid var(--ink);background:var(--ink);color:var(--paper);padding:0 16px}
+
+/* 레시피 카드 */
+dialog{border:0;padding:0;background:var(--paper);color:var(--ink);width:min(680px,calc(100% - 20px));max-height:calc(100% - 20px);box-shadow:6px 8px 0 rgba(0,0,0,.18);border-radius:2px}
+dialog::backdrop{background:rgba(25,23,20,.55)}
+.card{background:repeating-linear-gradient(var(--paper) 0 35px,var(--line) 35px 36px);background-position:0 8px;padding:0 24px 24px 56px;position:relative}
+.card::before{content:"";position:absolute;left:40px;top:0;bottom:0;border-left:1.5px solid var(--margin)}
+.card .hd{background:var(--paper);margin:0 -24px 0 -56px;padding:22px 24px 14px 56px;border-bottom:3px solid var(--red)}
+.card h2{font-size:clamp(34px,5.4vw,46px);padding-right:44px}
+.card .hd p{margin:6px 0 0;color:var(--mute);font-size:15px}
+.close{position:absolute;right:10px;top:10px;width:44px;height:44px;border:0;background:none;font-size:26px;color:var(--ink);z-index:1}
+.card h3{font-size:22px;line-height:36px;margin-top:8px}
+.card ul{list-style:none;margin:0;padding:0;display:flex;flex-wrap:wrap;column-gap:18px}
+.card ul li{line-height:36px;font-size:17px}
+.card ul li.no mark{background:linear-gradient(transparent 45%,var(--hl) 45% 90%,transparent 90%);color:var(--hlink)}
+.card ul li small{color:var(--mute);font-size:13px;margin-left:3px}
+.card ul li.ok::before{content:"✓ ";color:var(--mute)}
+.card ol{list-style:none;margin:0;padding:0;counter-reset:s}
+.card ol li{counter-increment:s}
+.card ol input{position:absolute;opacity:0;pointer-events:none}
+.card ol label{display:flex;gap:10px;line-height:36px;font-size:17px;cursor:pointer}
+.card ol label::before{content:counter(s) ".";font-family:"Nanum Gothic Coding",monospace;font-weight:700;flex:none;width:24px}
+.card ol input:checked+label{text-decoration:line-through 2px var(--red);color:var(--mute)}
+.card ol input:focus-visible+label{outline:2px solid var(--red)}
+.card .done{line-height:36px}
+.card .mact{margin-top:18px;background:var(--paper);padding-top:6px}
+
+form.edit{padding:22px 24px 24px;display:grid;gap:14px}
+form.edit h2{font-size:34px;border-bottom:3px solid var(--red);padding-bottom:10px}
+form.edit label{display:grid;gap:4px;font-size:15px}
+form.edit input,form.edit select,form.edit textarea{border:0;border-bottom:1.5px solid var(--ink);background:transparent;padding:8px 2px;font-size:16px;min-height:44px;border-radius:0}
+form.edit select{border:1.5px solid var(--ink);padding:0 8px}
+form.edit textarea{min-height:140px;resize:vertical;border:1.5px solid var(--ink);padding:8px;background:repeating-linear-gradient(transparent 0 27px,var(--line) 27px 28px);line-height:28px}
+form.edit input:focus,form.edit textarea:focus{outline:0;border-color:var(--red)}
+form.edit .row{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px}
+form.edit .hint{color:var(--mute);font-size:13px}
+form.edit .err{color:var(--red);font-size:14px;min-height:1em}
+
+.pick{padding:30px 24px 26px;text-align:center;position:relative}
+.pick p{margin:0;color:var(--mute)}
+.pick .wheel{font-family:"Do Hyeon",sans-serif;font-size:clamp(44px,9vw,72px);margin:12px 0 18px;min-height:1.1em}
+.pick .mact{justify-content:center}
+
+.toast{position:fixed;left:16px;bottom:16px;background:var(--ink);color:var(--paper);padding:12px 16px;z-index:50;display:flex;gap:14px;align-items:center;max-width:calc(100% - 32px);transform:translateY(160%);visibility:hidden;transition:transform .2s,visibility .2s}
+.toast.on{transform:none;visibility:visible}
+.toast button{border:0;background:none;color:var(--hl);text-decoration:underline;padding:6px}
+footer{border-top:1px solid var(--rule);padding-block:18px 28px;color:var(--mute);font-size:14px}
+
+@media(max-width:860px){.page{grid-template-columns:minmax(0,1fr)}.slip{position:static;transform:none}}
+@media(max-width:520px){form.edit .row{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}.card{padding:0 16px 20px 36px}.card::before{left:24px}.card .hd{margin:0 -16px 0 -36px;padding:20px 16px 12px 36px}.stamp{position:static;display:inline-block;margin-top:6px;transform:rotate(-4deg)}}
+@media(prefers-reduced-motion:reduce){*{transition:none!important}}
